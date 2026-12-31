@@ -1,17 +1,18 @@
-# Citation-Integrity 课程项目代码
+# Citation-Integrity 课程项目复现代码与数据
 
-本仓库提供“文献真实性校验与证据对齐”课程 Project 任务二的复现代码、实验配置和依赖清单。研究实现面向已指定的被引论文，在句级证据检索、MonoT5 重排和三分类之间开展复现与比较。
+本仓库提供“文献真实性校验与证据对齐”课程 Project 任务二的复现代码、整理后的实验数据、实验配置和依赖清单。研究实现面向已指定的被引论文，在句级证据检索、MonoT5 重排和三分类之间开展复现与比较。
 
 ## 仓库范围
 
-仓库包含 Python 源代码、单元测试、实验配置和依赖版本记录。为避免重复发布数据和大体积权重，本仓库不包含原始语料、标签文件、逐样本实验输出、模型 checkpoint 或虚拟环境。复现需要按原始项目的数据和模型许可取得相应材料，并依据 `configs/assets.lock.json` 核验模型版本与 SHA-256。
+仓库包含 Python 源代码、单元测试、实验配置、依赖版本记录，以及 `data/` 下整理后的引用输入、标签和句级语料。数据来源、固定版本与文件内容见 [`data/README.md`](data/README.md)。仓库不包含模型 checkpoint、逐样本实验输出或虚拟环境。
 
-原始 Citation-Integrity 项目位于 [ScienceNLP-Lab/Citation-Integrity](https://github.com/ScienceNLP-Lab/Citation-Integrity)，本次实验固定其提交 `e9823957bb263db9ae402351b76d88ff1a723712`。上游项目保留其原许可与署名要求。
+原始 Citation-Integrity 项目位于 [ScienceNLP-Lab/Citation-Integrity](https://github.com/ScienceNLP-Lab/Citation-Integrity)，本次实验固定其提交 `e9823957bb263db9ae402351b76d88ff1a723712`。上游项目的代码许可与数据来源说明见 [`NOTICE.md`](NOTICE.md) 和 [`data/README.md`](data/README.md)。
 
 ## 目录
 
 - `src/` 数据准备、检索、分类、评价、微调、分析与测试代码
 - `configs/` 预设实验条件、训练计划和模型资产锁定信息
+- `data/` 整理后的引用输入、标签、句级语料和文件清单
 - `requirements_reproduction.txt` 正式实验环境依赖版本
 - `requirements_document.txt` Markdown 论文构建与验证依赖
 
@@ -44,10 +45,10 @@ python src/evaluate.py --help
 
 单元测试可在安装相应依赖后运行。
 
-使用 src/build_paper.py 构建自己的文档时，请通过 `--author` 和 `--student-id` 传入个人信息。仓库中的默认值和测试样例均为通用占位文本。
+使用 `src/build_paper.py` 构建自己的文档时，请通过 `--author` 和 `--student-id` 传入个人信息。仓库中的默认值和测试样例均为通用占位文本。
 
 ```bash
 python -m unittest discover -s src -p 'test_*.py'
 ```
 
-完整实验所需数据、checkpoint 路径和运行参数依具体配置而异。执行训练或正式 Test 推理前，请检查 `configs/` 中的计划，并确保数据和模型按原始许可取得。仓库中保留的配置及代码能够追踪本课程实验的实现边界，不能替代缺失的外部数据或模型文件。
+正式训练和完整 Test 推理仍需按上游许可取得配置锁定的模型权重。运行参数和权重摘要可在 `configs/` 中核验。

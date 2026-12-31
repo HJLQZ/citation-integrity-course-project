@@ -1,0 +1,144 @@
+{
+  "annotation_tree_sha256": "cf8fdadb3df55bee39e3eeecf7f54aa5d39bb846e0fd26506aa4979a38660af6",
+  "corpus_reference_articles": 100,
+  "corpus_sentences": 29365,
+  "corpus_sha256": "aff1a9a7be7def7b7a3371aab707cd76dd77b459e2c52cdbfb33df98e34d3d92",
+  "jsonl_newline": "CRLF",
+  "rule_version": "citation-integrity-recovery-v1.3",
+  "source_sha256": {
+    "upstream/Citation-Integrity/Data/dev.jsonl": "4931b451a38afcacc39d60e8f37c30fac01adc427facf9828a4c3a4ceacd668d",
+    "upstream/Citation-Integrity/Data/multivers-format/claims-dev.jsonl": "1a824e1a5598cfd96aab284f654b29b2d88dc643b1eca76c9c29574dd1afdcfc",
+    "upstream/Citation-Integrity/Data/multivers-format/claims-test.jsonl": "f60eb01fc9b16e0dcc09632f5cb6a5993a95c14ac2957335678e50ede596d332",
+    "upstream/Citation-Integrity/Data/multivers-format/claims-train.jsonl": "118443c107f023569ad390c85257f0d4e928cc9766ec4ce023a76846bd37846d",
+    "upstream/Citation-Integrity/Data/multivers-format/corpus.jsonl": "5dee1a346b759af7e059b428c7880bf03dd5eabbf2f5fd8aa82295235c76f48b",
+    "upstream/Citation-Integrity/Data/test.jsonl": "8595ca4223357e4ecac906d12d3f101ca75e858b3fb380a99d044ef1801d3f0a",
+    "upstream/Citation-Integrity/Data/train.jsonl": "c3695e1fd95ddd64ca5e60d65aada35eceda229ddfc70c889f4b6119addef5cc"
+  },
+  "splits": {
+    "dev": {
+      "ambiguous_source_samples": 1,
+      "claim_mapping_counts": {
+        "exact_unique": 316
+      },
+      "class_counts": {
+        "ACCURATE": 191,
+        "IRRELEVANT": 24,
+        "NOT_ACCURATE": 101
+      },
+      "distinct_evidence_sentence_ids": 309,
+      "fine_label_counts": {
+        "ACCURATE": 185,
+        "CONTRADICT": 22,
+        "ETIQUETTE": 40,
+        "INDIRECT": 6,
+        "IRRELEVANT": 24,
+        "MISQUOTE": 6,
+        "NOT_SUBSTANTIATE": 25,
+        "OVERSIMPLIFY": 8
+      },
+      "gold_sentence_locators": 597,
+      "input_sha256": "264d0fea7cfe629d2eba4627aba7bc1362cbaa91b694fc387e551453fc764c9d",
+      "labels_sha256": "78197d8511b690749861650622d49648cbb533d66e5963abcdbbe6fc192fb9b6",
+      "raw_evidence_empty": 61,
+      "raw_evidence_segments": 375,
+      "raw_target_recovery_counts": {
+        "released_target_token": 315,
+        "target_recovered_from_marker_span": 1
+      },
+      "reference_articles": 10,
+      "retrieval_eligible_samples": 255,
+      "samples": 316,
+      "source_match_below_0_8": 0,
+      "source_match_min": 0.83410945,
+      "target_recovery_counts": {
+        "numeric_citation_at_prefix_boundary": 1,
+        "source_xml_target": 315
+      },
+      "unmatched_gold_locators": 0
+    },
+    "test": {
+      "ambiguous_source_samples": 2,
+      "claim_mapping_counts": {
+        "exact_unique": 606
+      },
+      "class_counts": {
+        "ACCURATE": 386,
+        "IRRELEVANT": 50,
+        "NOT_ACCURATE": 170
+      },
+      "distinct_evidence_sentence_ids": 610,
+      "fine_label_counts": {
+        "ACCURATE": 370,
+        "CONTRADICT": 12,
+        "ETIQUETTE": 73,
+        "INDIRECT": 7,
+        "INDIRECT_NOT_REVIEW": 9,
+        "IRRELEVANT": 50,
+        "MISQUOTE": 9,
+        "NOT_SUBSTANTIATE": 29,
+        "OVERSIMPLIFY": 47
+      },
+      "gold_sentence_locators": 1215,
+      "input_sha256": "456633aef044d84a9f353cfab97ae5d15c226218e5d4b7a100263b25725da78a",
+      "labels_sha256": "50ec14f4f850d68b9aed4b38fa896cf87b1d8cee08381c105dc7b78f32adf0c8",
+      "raw_evidence_empty": 119,
+      "raw_evidence_segments": 792,
+      "raw_target_recovery_counts": {
+        "released_target_token": 606
+      },
+      "reference_articles": 20,
+      "retrieval_eligible_samples": 487,
+      "samples": 606,
+      "source_match_below_0_8": 0,
+      "source_match_min": 0.88061514,
+      "target_recovery_counts": {
+        "source_xml_target": 606
+      },
+      "unmatched_gold_locators": 0
+    },
+    "train": {
+      "ambiguous_source_samples": 0,
+      "claim_mapping_counts": {
+        "exact_duplicate_sorted_assignment": 4,
+        "exact_unique": 2137
+      },
+      "class_counts": {
+        "ACCURATE": 1368,
+        "IRRELEVANT": 143,
+        "NOT_ACCURATE": 630
+      },
+      "distinct_evidence_sentence_ids": 2160,
+      "fine_label_counts": {
+        "ACCURATE": 1308,
+        "CONTRADICT": 58,
+        "ETIQUETTE": 304,
+        "INDIRECT": 35,
+        "INDIRECT_NOT_REVIEW": 25,
+        "IRRELEVANT": 143,
+        "MISQUOTE": 23,
+        "NOT_SUBSTANTIATE": 189,
+        "OVERSIMPLIFY": 56
+      },
+      "gold_sentence_locators": 4138,
+      "input_sha256": "e521158464fbcead0997669ab7d5218ac59d6a3374a1285ff968acd7370e353f",
+      "labels_sha256": "ddcae316a32b9ace66960c6429cce9533d2e2e04af918ded11fcb9b719dd42d1",
+      "raw_evidence_empty": 442,
+      "raw_evidence_segments": 2705,
+      "raw_target_recovery_counts": {
+        "duplicate_target_resolved_by_marker_span": 1,
+        "released_target_token": 2140
+      },
+      "reference_articles": 70,
+      "retrieval_eligible_samples": 1699,
+      "samples": 2141,
+      "source_match_below_0_8": 25,
+      "source_match_min": 0.42183216,
+      "target_recovery_counts": {
+        "numeric_citation_at_prefix_boundary": 8,
+        "source_xml_target": 2133
+      },
+      "unmatched_gold_locators": 0
+    }
+  },
+  "upstream_commit": "e9823957bb263db9ae402351b76d88ff1a723712"
+}
