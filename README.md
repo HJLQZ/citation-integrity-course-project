@@ -33,6 +33,13 @@ git clone https://github.com/ScienceNLP-Lab/Citation-Integrity upstream/Citation
 git -C upstream/Citation-Integrity checkout e9823957bb263db9ae402351b76d88ff1a723712
 ```
 
+如需从原始标注独立重建已整理的数据，可解压上游注释档案。
+
+```bash
+mkdir -p work/annotations
+unzip -q upstream/Citation-Integrity/Data/annotations.zip -d work/annotations
+```
+
 ```bash
 python -m pip install -r requirements_reproduction.txt -r requirements_document.txt
 ```
@@ -56,7 +63,7 @@ python src/train_finetune.py --help
 python src/evaluate.py --help
 ```
 
-检出上游代码并安装依赖后可运行单元测试。两项依赖本地 PyGaggle 源码快照的对照测试会在快照缺失时自动跳过。
+检出上游代码并安装依赖后可运行单元测试。两项依赖本地 PyGaggle 源码快照的对照测试会在快照缺失时自动跳过。原始注释档案未解压时，逐字节重建测试也会自动跳过。
 
 使用 `src/build_paper.py` 构建自己的文档时，请通过 `--author` 和 `--student-id` 传入个人信息。仓库中的默认值和测试样例均为通用占位文本。
 

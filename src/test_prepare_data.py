@@ -141,6 +141,8 @@ class DataProtocolTests(unittest.TestCase):
             self.assertEqual(self.manifest["splits"][split]["labels_sha256"], file_sha256(self.data / "labels" / f"{split}.jsonl"))
         self.assertEqual(self.manifest["corpus_sha256"], file_sha256(self.data / "corpus.jsonl"))
 
+    @unittest.skipUnless((ROOT / "work" / "annotations" / "annotations").is_dir(),
+                         "Optional raw annotation archive is not extracted")
     def test_independent_regeneration_is_byte_identical(self):
         # Never rewrite the frozen experiment input directory during a test.
         with tempfile.TemporaryDirectory(prefix="citation_integrity_protocol_") as directory:
