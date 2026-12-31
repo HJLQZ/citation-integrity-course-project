@@ -24,6 +24,19 @@
 python -m pip install -r requirements_reproduction.txt
 ```
 
+## 上游代码快照
+
+模型适配器需要上游 MultiVerS 代码中的前馈层实现。先从仓库根目录检出本次实验固定的上游版本。
+
+```bash
+git clone https://github.com/ScienceNLP-Lab/Citation-Integrity upstream/Citation-Integrity
+git -C upstream/Citation-Integrity checkout e9823957bb263db9ae402351b76d88ff1a723712
+```
+
+```bash
+python -m pip install -r requirements_reproduction.txt -r requirements_document.txt
+```
+
 ## 代码入口
 
 各脚本的参数说明可用 `--help` 查看。主要模块如下。
@@ -43,7 +56,7 @@ python src/train_finetune.py --help
 python src/evaluate.py --help
 ```
 
-单元测试可在安装相应依赖后运行。
+检出上游代码并安装依赖后可运行单元测试。两项依赖本地 PyGaggle 源码快照的对照测试会在快照缺失时自动跳过。
 
 使用 `src/build_paper.py` 构建自己的文档时，请通过 `--author` 和 `--student-id` 传入个人信息。仓库中的默认值和测试样例均为通用占位文本。
 

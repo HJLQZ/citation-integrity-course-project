@@ -66,6 +66,8 @@ class RetrievalProtocolTests(unittest.TestCase):
 
 
 class MonoT5EquivalenceTests(unittest.TestCase):
+    @unittest.skipUnless((retrieve.ROOT / "sources" / "pygaggle_decode.py").is_file(),
+                         "Optional Pygaggle decode source snapshot is not bundled")
     def test_one_step_forward_matches_upstream_greedy_decode(self):
         import torch
         from transformers import T5Config, T5ForConditionalGeneration
@@ -124,6 +126,9 @@ class MonoT5EquivalenceTests(unittest.TestCase):
         self.assertEqual(scorer.tokenizer.calls[0][1], {"return_attention_mask": True,
             "padding": "longest", "truncation": True, "return_tensors": "pt", "max_length": 512})
 
+    @unittest.skipUnless((retrieve.ROOT / "sources" / "pygaggle_decode.py").is_file()
+                         and (retrieve.ROOT / "sources" / "pygaggle_transformer.py").is_file(),
+                         "Optional Pygaggle source snapshots are not bundled")
     def test_full_scores_match_upstream_rescore_function(self):
         import torch
         from types import SimpleNamespace
