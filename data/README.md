@@ -8,7 +8,7 @@
 
 ## 文件
 
-- `corpus.jsonl` 包含 100 篇被引论文的 29,365 条句级检索语料记录
+- `corpus.jsonl` 按论文保存 100 篇被引论文的句级检索语料，共计 29,365 个句子
 - `inputs/train.jsonl`、`inputs/dev.jsonl` 和 `inputs/test.jsonl` 保存恢复后的引用句输入及样本标识
 - `labels/train.jsonl`、`labels/dev.jsonl` 和 `labels/test.jsonl` 保存映射后的分类标签与证据定位
 - `preparation_manifest.json` 保存数据恢复规则、上游提交与校验摘要
