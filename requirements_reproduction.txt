@@ -1,0 +1,15 @@
+# 记录自正式 Linux GPU 运行环境。Python 3.11.17，CUDA 12.4。
+# torch CUDA 轮子按 PyTorch 官方 cu124 安装说明获取。
+torch==2.6.0+cu124
+transformers==4.44.2
+tokenizers==0.19.1
+sentencepiece==0.2.2
+numpy==1.26.4
+scikit-learn==1.5.2
+scipy==1.13.1
+matplotlib==3.9.2
+pillow==13.0.0
+huggingface_hub==0.36.2
+safetensors==0.8.0
+psutil==7.2.2
+tqdm==4.70.1

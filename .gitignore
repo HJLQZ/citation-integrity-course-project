@@ -1,0 +1,15 @@
+# Generated artifacts and local-only resources
+__pycache__/
+*.py[cod]
+.venv/
+.venv_*/
+venv/
+models/
+data/
+results/
+logs/
+tmp/
+work/
+*.ckpt
+*.bin
+*.safetensors

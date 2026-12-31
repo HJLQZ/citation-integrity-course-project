@@ -1,0 +1,55 @@
+{
+  "registered_utc": "2026-12-31T05:37:30Z",
+  "purpose": "Train citation-level MultiVerS classifiers for the paper's BM25+MonoT5 top-5, top-10, and top-20 evidence settings.",
+  "data_protocol": "citation-integrity-recovery-v1.3",
+  "task_unit": "one released citation instance per example",
+  "conditions": [
+    {"name": "BM25+MonoT5@5", "retrieval_field": "bm25_monot5", "k": 5},
+    {"name": "BM25+MonoT5@10", "retrieval_field": "bm25_monot5", "k": 10},
+    {"name": "BM25+MonoT5@20", "retrieval_field": "bm25_monot5", "k": 20}
+  ],
+  "retrieval": {
+    "bm25_candidates": 60,
+    "bm25_k1": 0.9,
+    "bm25_b": 0.4,
+    "reranker": "castorini/monot5-base-med-msmarco",
+    "reranker_revision": "7a4324f2785ab5f1dea00e7a39d6f81f3e2d273f",
+    "split_inputs_are_label_free": true
+  },
+  "initialization": {
+    "name": "HealthVer MultiVerS checkpoint",
+    "source": "https://scifact.s3.us-west-2.amazonaws.com/longchecker/latest/checkpoints/healthver.ckpt",
+    "s3_version_id": "lOWkz_Rh2xibSlvImgQSiD77J10dxf6z",
+    "s3_etag": "93221aa93ace33a33773db10122345fb-627",
+    "bytes": 5253768926,
+    "server_sha256": "26ddff002bf23c843b241cc7076afa6b692afd46796a548d75745d7a2083a685",
+    "added_random_citation_tokens": 3
+  },
+  "training": {
+    "train_split_only": true,
+    "dev_split_only_for_selection": true,
+    "test_split_loaded_during_fit": false,
+    "epochs": 5,
+    "learning_rate": 0.00001,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "precision": "fp16",
+    "rationale_loss_weight": 0.0,
+    "class_reweight": true,
+    "class_reweight_note": "The pinned train_target.py passes --no_reweight_labels, but ConcatDataModule.__init__ overwrites that flag to false before setting reweight_labels. The adapter mirrors the effective class-reweighted runtime behavior.",
+    "label_order": ["NOT_ACCURATE", "IRRELEVANT", "ACCURATE"],
+    "seed": 20261231
+  },
+  "selection": {
+    "primary_metric": "Dev macro-F1 over all Dev labels, with retrieval failures retained as failures",
+    "tie_break": ["higher Dev micro-F1", "earlier epoch"],
+    "threshold_tuning": false,
+    "test_used_for_selection": false
+  },
+  "test_evaluation": {
+    "phase": "separate process after all checkpoints and settings are frozen",
+    "expected_sample_n": 606,
+    "no_candidate_policy": "retain in the full denominator with failure status"
+  }
+}

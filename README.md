@@ -44,6 +44,8 @@ python src/evaluate.py --help
 
 单元测试可在安装相应依赖后运行。
 
+使用 src/build_paper.py 构建自己的文档时，请通过 `--author` 和 `--student-id` 传入个人信息。仓库中的默认值和测试样例均为通用占位文本。
+
 ```bash
 python -m unittest discover -s src -p 'test_*.py'
 ```

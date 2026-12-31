@@ -1,0 +1,47 @@
+{
+  "registered_utc": "2026-12-31T02:45:27.011945+00:00",
+  "paper": "10.1093/bioinformatics/btae420",
+  "upstream_commit": "e9823957bb263db9ae402351b76d88ff1a723712",
+  "seed": 20261231,
+  "scope": "Inference with the author-linked best checkpoint. No retraining and no bibliography-existence evaluation.",
+  "splits": {
+    "development": "all released development instances for engineering checks",
+    "test": "all 606 released test instances, retaining all 20 reference articles"
+  },
+  "retrieval_candidate_count": 60,
+  "top_k": [
+    5,
+    10,
+    20
+  ],
+  "retrieval_conditions": [
+    "BM25",
+    "BM25+MonoT5"
+  ],
+  "reranker": "castorini/monot5-base-med-msmarco",
+  "classification_conditions": [
+    "BM25@5",
+    "BM25@10",
+    "BM25@20",
+    "BM25+MonoT5@5",
+    "BM25+MonoT5@10",
+    "BM25+MonoT5@20"
+  ],
+  "diagnostic": "Gold evidence classification, reported separately from retrieval-based performance if feasible",
+  "tuning_policy": "No selection of k or methods using test labels. All prespecified conditions are reported. Any engineering change is logged.",
+  "metrics": [
+    "sentence Recall@5/10/20/60",
+    "MRR",
+    "classification Micro-F1",
+    "classification Macro-F1",
+    "per-class precision/recall/F1",
+    "coverage",
+    "wall time",
+    "process peak memory"
+  ],
+  "failure_policy": "Retain every test ID. Failed predictions count as incorrect for full-set metrics, with failure rates and coverage reported.",
+  "uncertainty": "Paired bootstrap by reference article, seed 20261231. Confidence intervals describe corpus-level resampling uncertainty, not repeated training.",
+  "case_analysis": "At least ten traceable examples across ranking success/failure, relation errors, class imbalance, and label boundaries. Case selection is descriptive and does not alter evaluation.",
+  "runtime_update_utc": "2026-12-31T02:57:31.819126+00:00",
+  "runtime_update": "User authorized GPU server after initial protocol. Main scope and all conditions unchanged. Fixed-checkpoint k comparisons are inference sensitivity analyses, not reproductions of separately trained Table4 models."
+}
