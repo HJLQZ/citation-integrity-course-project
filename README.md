@@ -1,0 +1,51 @@
+# Citation-Integrity 课程项目代码
+
+本仓库提供“文献真实性校验与证据对齐”课程 Project 任务二的复现代码、实验配置和依赖清单。研究实现面向已指定的被引论文，在句级证据检索、MonoT5 重排和三分类之间开展复现与比较。
+
+## 仓库范围
+
+仓库包含 Python 源代码、单元测试、实验配置和依赖版本记录。为避免重复发布数据和大体积权重，本仓库不包含原始语料、标签文件、逐样本实验输出、模型 checkpoint 或虚拟环境。复现需要按原始项目的数据和模型许可取得相应材料，并依据 `configs/assets.lock.json` 核验模型版本与 SHA-256。
+
+原始 Citation-Integrity 项目位于 [ScienceNLP-Lab/Citation-Integrity](https://github.com/ScienceNLP-Lab/Citation-Integrity)，本次实验固定其提交 `e9823957bb263db9ae402351b76d88ff1a723712`。上游项目保留其原许可与署名要求。
+
+## 目录
+
+- `src/` 数据准备、检索、分类、评价、微调、分析与测试代码
+- `configs/` 预设实验条件、训练计划和模型资产锁定信息
+- `requirements_reproduction.txt` 正式实验环境依赖版本
+- `requirements_document.txt` Markdown 论文构建与验证依赖
+
+## 环境
+
+正式实验环境为 Linux、Python 3.11.17、PyTorch 2.6.0+cu124、Transformers 4.44.2、CUDA 12.4、OpenJDK 17 和 Anserini 0.22.1。依赖清单记录了实际运行版本。PyTorch CUDA wheel 请按 PyTorch 官方安装说明匹配本机驱动和 CUDA 环境。
+
+```bash
+python -m pip install -r requirements_reproduction.txt
+```
+
+## 代码入口
+
+各脚本的参数说明可用 `--help` 查看。主要模块如下。
+
+- `src/prepare_data.py` 根据公开标注材料恢复引用句输入并生成句级检索语料
+- `src/retrieve.py` 运行 BM25 检索和 MonoT5 重排
+- `src/classify.py` 使用固定检查点评估给定的检索结果
+- `src/train_finetune.py` 按配置执行监督微调和开发集选模
+- `src/evaluate.py` 计算分类、检索和配对统计指标
+- `src/analyze_cases.py` 整理逐案例证据位置和模型预测
+
+```bash
+python src/prepare_data.py --help
+python src/retrieve.py --help
+python src/classify.py --help
+python src/train_finetune.py --help
+python src/evaluate.py --help
+```
+
+单元测试可在安装相应依赖后运行。
+
+```bash
+python -m unittest discover -s src -p 'test_*.py'
+```
+
+完整实验所需数据、checkpoint 路径和运行参数依具体配置而异。执行训练或正式 Test 推理前，请检查 `configs/` 中的计划，并确保数据和模型按原始许可取得。仓库中保留的配置及代码能够追踪本课程实验的实现边界，不能替代缺失的外部数据或模型文件。
